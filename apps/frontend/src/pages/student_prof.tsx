@@ -231,16 +231,22 @@ export default function StudentProfile(): React.JSX.Element {
             icon={GraduationCap}
             fields={academicFields}
           />
-          <ProfileSection
-            id="pf-personal"
-            title="Personal information"
-            description="Contact details linked to your CampusOS account."
-            icon={UserRound}
-            fields={personalFields}
-          />
+          <div style={{ display: "grid", gap: "16px", alignContent: "start" }}>
+            <ProfileSection
+              id="pf-personal"
+              title="Personal information"
+              description="Contact details linked to your CampusOS account."
+              icon={UserRound}
+              fields={personalFields}
+            />
+            <ProfileSettings
+              sections={["photo"]}
+              onPhotoUpdated={() => setReloadKey((value) => value + 1)}
+            />
+          </div>
         </div>
         <div style={{ marginTop: "16px" }}>
-          <ProfileSettings onPhotoUpdated={() => setReloadKey((value) => value + 1)} />
+          <ProfileSettings sections={["preferences", "activity"]} />
         </div>
       </>
     );
