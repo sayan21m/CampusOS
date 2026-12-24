@@ -177,12 +177,6 @@ function FacultyDashboard() {
                 </div>
               </div>
             </div>
-
-            <div className="welcome">
-              <span>☀</span>
-              <strong>Welcome back,</strong>
-              <small>Live data synced from CampusOS API</small>
-            </div>
           </section>
 
           <section className="stats-grid">
@@ -219,28 +213,27 @@ function FacultyDashboard() {
                 <h2>Quick Actions</h2>
               </div>
               <div className="quick-grid">
-                <Link to="/attendance" className="menu-item" style={{ textDecoration: "none" }}>
+                <Link to="/attendance" className="quick-action-item">
                   <span>▣</span>
                   <strong>Mark Attendance</strong>
                   <b>→</b>
                 </Link>
-                <Link to="/timetable" className="menu-item" style={{ textDecoration: "none" }}>
+                <Link to="/timetable" className="quick-action-item">
                   <span>▦</span>
                   <strong>View Timetable</strong>
                   <b>→</b>
                 </Link>
-                <Link to="/assignments" className="menu-item" style={{ textDecoration: "none" }}>
+                <Link to="/assignments" className="quick-action-item">
                   <span>▤</span>
                   <strong>Manage Assignments</strong>
                   <b>→</b>
                 </Link>
-                <Link to="/notes" className="menu-item" style={{ textDecoration: "none" }}>
+                <Link to="/notes" className="quick-action-item">
                   <span>☁</span>
                   <strong>Upload Study Material</strong>
                   <b>→</b>
                 </Link>
-              </div>
-            </div>
+              </div>            </div>
           </section>
 
           <section className="bottom-grid">
