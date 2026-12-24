@@ -158,11 +158,7 @@ const FacultyProfile = () => {
       ? `${profile.department} (${profile.departmentCode})`
       : profile.department;
 
-    const facts = [
-      { label: "Employee ID", value: profile.employeeId },
-      { label: "Department", value: profile.department },
-      { label: "Designation", value: profile.designation },
-    ].filter((fact) => hasValue(fact.value));
+    const facts = [];
 
     const professionalFields = [
       { label: "Employee ID", value: profile.employeeId, icon: IdCard },
