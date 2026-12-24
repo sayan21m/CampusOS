@@ -217,7 +217,7 @@ export default function NotesPage() {
               ))}
             </select>
           </label>
-          <label style={{ display: "grid", gap: "6px", width: "120px" }}>
+          <label style={{ display: "grid", gap: "6px", width: "120px", minWidth: 0 }}>
             <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#4d625c" }}>Unit</span>
             <input
               type="number"
@@ -225,7 +225,14 @@ export default function NotesPage() {
               value={filterUnit}
               onChange={(e) => setFilterUnit(e.target.value)}
               placeholder="Any"
-              style={{ padding: "10px 12px", borderRadius: "10px", border: "1px solid #c5d4ce" }}
+              style={{
+                width: "100%",
+                minWidth: 0,
+                boxSizing: "border-box",
+                padding: "10px 12px",
+                borderRadius: "10px",
+                border: "1px solid #c5d4ce",
+              }}
             />
           </label>
         </div>
