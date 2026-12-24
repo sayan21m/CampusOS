@@ -27,7 +27,7 @@ import {
 } from "../components/profile/ProfileBlocks";
 import ProfileSettings from "../components/profile/ProfileSettings";
 import { fetchProfilePhotoUrl } from "../services/campus";
-import type { ProfileFact, ProfileField } from "../components/profile/ProfileBlocks";
+import type { ProfileField } from "../components/profile/ProfileBlocks";
 
 interface StudentProfileData {
   name: string;
@@ -173,13 +173,6 @@ export default function StudentProfile(): React.JSX.Element {
       ? `${profile.department} (${profile.departmentCode})`
       : profile.department;
 
-    const facts: ProfileFact[] = [
-      { label: "Roll number", value: profile.rollNumber },
-      { label: "Department", value: profile.department },
-      { label: "Semester", value: profile.semester },
-      { label: "Section", value: profile.section },
-    ].filter((fact) => hasValue(fact.value));
-
     const academicFields: ProfileField[] = [
       { label: "Roll number", value: profile.rollNumber, icon: Hash },
       { label: "Department", value: departmentLabel, icon: GraduationCap },
@@ -217,7 +210,7 @@ export default function StudentProfile(): React.JSX.Element {
           roleLabel="Student"
           photoUrl={photoUrl || profile.profilePhoto || null}
           isActive={profile.accountStatus}
-          facts={facts}
+          facts={[]}
           actions={
             <button
               type="button"
@@ -238,16 +231,22 @@ export default function StudentProfile(): React.JSX.Element {
             icon={GraduationCap}
             fields={academicFields}
           />
-          <ProfileSection
-            id="pf-personal"
-            title="Personal information"
-            description="Contact details linked to your CampusOS account."
-            icon={UserRound}
-            fields={personalFields}
-          />
+          <div style={{ display: "grid", gap: "16px", alignContent: "start" }}>
+            <ProfileSection
+              id="pf-personal"
+              title="Personal information"
+              description="Contact details linked to your CampusOS account."
+              icon={UserRound}
+              fields={personalFields}
+            />
+            <ProfileSettings
+              sections={["photo"]}
+              onPhotoUpdated={() => setReloadKey((value) => value + 1)}
+            />
+          </div>
         </div>
         <div style={{ marginTop: "16px" }}>
-          <ProfileSettings onPhotoUpdated={() => setReloadKey((value) => value + 1)} />
+          <ProfileSettings sections={["preferences", "activity"]} />
         </div>
       </>
     );

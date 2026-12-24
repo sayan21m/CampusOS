@@ -67,7 +67,7 @@ button {
 
 .menu-title {
   color: #556362;
-  font-size: 22px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.5px;
   margin: 17px 8px 9px;
@@ -85,6 +85,33 @@ button {
   font-size: 14px;
   margin-bottom: 4px;
   transition: 0.2s;
+  text-decoration: none;
+}
+
+.quick-action-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d7e0dc;
+  background: #f6faf8;
+  color:#3a4f49;
+  text-decoration: none;
+  font-weight: 100;
+  font-size: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-action-item:hover {
+  background: #e8f3ee;
+  border-color: #0f6b57;
+  color: #0f6b57;
+}
+
+.quick-action-item b {
+  margin-left: auto;
+  color: #0f6b57;
 }
 
 .menu-item span:first-child {

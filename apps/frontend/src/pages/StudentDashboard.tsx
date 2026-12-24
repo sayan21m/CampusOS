@@ -266,7 +266,7 @@ export default function StudentDashboard(): React.JSX.Element {
             </div>
 
             <h3 style={{ margin: "0 0 20px", fontSize: "1.15rem", color: "#12241f", fontWeight: 800 }}>
-              🚀 Quick Links & Phase 1 Modules
+              🚀 Quick Links 
             </h3>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px", pointerEvents: "auto" }}>
